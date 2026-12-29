@@ -17,19 +17,25 @@ document.addEventListener('load',e=>{if(e.target.matches?.('.ph img'))e.target.c
 document.addEventListener('error',e=>{if(e.target.matches?.('.ph img'))e.target.remove()},true);
 
 const BOOK=()=>[['Volo di andata'],['Alloggio al sud'],['Alloggio al nord, dal 6 gennaio','Confermare il check-in di mattina'],['Auto a noleggio'],['Cena di Capodanno'],['Pranzo del 1° gennaio'],['Funivia del Teide, 2 gennaio','Da 43 € a testa','https://www.volcanoteide.com/'],['Permesso per la cima del Teide','15 € a testa tra le 9 e le 17','https://www.tenerifeon.es/'],['Cena a Vilaflor, 2 gennaio'],['Barca balene e delfini, 3 gennaio','Da 28 € a testa, 2 ore da Los Gigantes'],['Siam Park, 5 gennaio','44 € a testa'],['Cena speciale, 9 gennaio'],['Volo di ritorno, 10 gennaio']].map(([t,n='',u=''])=>({id:uid(),t,n,u,d:false}));
-const seed=()=>({v:4,names:['Eugenio','Viola'],budget:0,exp:[],lists:DAYS.map(()=>[]),
+const bagSeed=(done=[])=>BAG.flatMap(([c,t,w,o])=>(w=='e'?[0,1]:[2]).map(p=>({id:uid(),c,t,w:p,d:done.includes(o)})));
+const seed=()=>({v:5,names:['Eugenio','Viola'],budget:0,exp:[],lists:DAYS.map(()=>[]),
  book:BOOK(),
- pack:['Carta d\'identità o passaporto','Patente','Tessera sanitaria europea','Carte di pagamento e contanti','Caricatori e power bank','Giacca pesante per il Teide','Strati caldi, cappello e guanti','Giacca antipioggia','Scarpe da trekking','Costume e telo','Crema solare e occhiali','Sandali o scarpette da scoglio','Medicine personali','Borraccia','Termos per la notte delle stelle','Coperta leggera','Torcia frontale','Un regalo da 10 euro per i Re Magi'].map(t=>({id:uid(),t,d:false}))});
-const base=s=>s&&['exp','book','pack','names'].every(k=>Array.isArray(s[k]));
+ pack:DAYPACK.map(t=>({id:uid(),t,d:false})),bag:bagSeed(),tips:[]});
+const base=s=>s&&['exp','book','pack','names'].every(k=>Array.isArray(s[k]))&&(s.bag===undefined||Array.isArray(s.bag));
 // Aggiorna le prenotazioni proposte, senza toccare quelle spuntate o annotate
 const books=s=>{if(s.v>=4)return s;const auto=['','Controllare che copra la notte del 5','43 € a testa, andata e ritorno','Da 40,66 € a testa','Circa 15 € a testa','Circa 15 € a testa, 300 ingressi al giorno'],keep=s.book.filter(x=>x.d||!OLDBOOK.includes(x.t)||!auto.includes(x.n||''));return{...s,v:4,book:[...keep,...BOOK().filter(b=>!keep.some(x=>x.t==b.t))]}};
+// Divide la vecchia lista unica tra valigia e zaino, tenendo le spunte e le voci aggiunte a mano
+const split=s=>{if(!s||Array.isArray(s.bag))return s&&{...s,tips:Array.isArray(s.tips)?s.tips:[]};
+ const moved=BAG.map(b=>b[3]).filter(Boolean),done=s.pack.filter(x=>x.d&&moved.includes(x.t)).map(x=>x.t);
+ const keep=s.pack.filter(x=>!OLDPACK.includes(x.t)||x.d&&!moved.includes(x.t));
+ return{...s,v:5,bag:bagSeed(done),tips:[],pack:[...DAYPACK.filter(t=>!keep.some(x=>x.t==t)).map(t=>({id:uid(),t,d:false})),...keep]}};
 const upgrade=s=>{if(!base(s))return null;
- if(Array.isArray(s.lists)&&s.lists.length==DAYS.length&&s.lists.every(Array.isArray))return books(s);
+ if(Array.isArray(s.lists)&&s.lists.length==DAYS.length&&s.lists.every(Array.isArray))return split(books(s));
  if(!Array.isArray(s.days))return null;
  const n={v:2,names:s.names.map((x,i)=>/^Persona \d$/.test(x)?['Eugenio','Viola'][i]:x),budget:s.budget,exp:s.exp,book:s.book,pack:s.pack,lists:DAYS.map(()=>[])};
  for(const d of s.days){const i=DAYS.findIndex(x=>x.date==d.date);if(i>=0)n.lists[i]=(d.items||[]).filter(x=>x.d||!OLD.includes(x.t))}
- return books(n)};
-let S,cur=0,sel=3,undo;
+ return split(books(n))};
+let S,cur=0,sel=3,who=0,undo;
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('Salvataggio non riuscito: copia i dati')}};
 const toast=(m,fn)=>{const t=$('toast');t.firstChild.textContent=m;t.lastChild.hidden=!fn;undo=fn;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,6000)};
@@ -82,14 +88,27 @@ function drawDay(){const d=DAYS[cur];
  $('prev').style.visibility=cur?'':'hidden';$('next').style.visibility=cur<DAYS.length-1?'':'hidden'}
 const goDay=i=>{cur=i;tab('giorni');drawDay();scrollTo(0,0)};
 $('prev').onclick=()=>goDay(cur-1);$('next').onclick=()=>goDay(cur+1);
-function draw(){drawDay();
+const CATS=['Documenti e soldi','Vestiti','Mare','Teide e sentieri','Bagno e salute','Tecnologia','Per il viaggio'];
+const owner=w=>w==2?'In comune':S.names[w];
+function drawBag(){
+ $('who').innerHTML=[0,1,2].map(w=>{const l=S.bag.filter(x=>x.w==w);return`<button data-who="${w}" aria-pressed="${w==who}">${esc(owner(w))}<small>${l.filter(x=>x.d).length} di ${l.length}</small></button>`}).join('');
+ const mine=S.bag.filter(x=>x.w==who),cats=[...CATS,...new Set(mine.map(x=>x.c).filter(c=>!CATS.includes(c)))];
+ $('bag').innerHTML=cats.map(c=>{const l=mine.filter(x=>x.c==c);return l.length?`<div class="bc"><h3>${esc(c)}</h3>${l.map(x=>row(x,'bag')).join('')}</div>`:''}).join('')||'<p class="soft">Ancora niente qui. Aggiungi qualcosa sotto.</p>';
+ const n=S.bag.filter(x=>x.d).length;$('bagn').textContent=n==S.bag.length&&n?'Tutto dentro. Chiudete le zip.':`${n} di ${S.bag.length} cose già in valigia, in due.`;$('bagbar').style.width=(S.bag.length?n/S.bag.length*100:0)+'%';
+ const tips=TIPS.map((t,i)=>[t,i]).filter(([t])=>!S.tips.includes(t[0]));
+ $('tips').innerHTML=tips.map(([t,i])=>`<article><h3>${t[0]}</h3><p>${t[1]}</p><p class="soft">${t[2]=='e'?'Uno a testa':'Uno in due'}</p><div class="lk"><button class="pri" data-tip="${i}">Aggiungi</button><button class="sec" data-notip="${i}">Non serve</button></div></article>`).join('')||'<p>Avete valutato tutti i suggerimenti.</p>'}
+$('who').onclick=e=>{const b=e.target.closest('[data-who]');if(b){who=+b.dataset.who;drawBag();$('who').children[who].focus()}};
+$('tips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const add=b.dataset.tip!=null,t=TIPS[+(add?b.dataset.tip:b.dataset.notip)],ids=[];
+ S.tips.push(t[0]);if(add)for(const w of t[2]=='e'?[0,1]:[2]){const id=uid();ids.push(id);S.bag.push({id,c:t[3],t:t[0],w,d:false})}
+ save();drawBag();toast(add?(t[2]=='e'?'Aggiunto a tutti e due':'Aggiunto alle cose in comune'):'Suggerimento tolto',()=>{S.tips=S.tips.filter(x=>x!=t[0]);S.bag=S.bag.filter(x=>!ids.includes(x.id));save();drawBag()})};
+function draw(){drawDay();drawBag();
  const tot=S.exp.reduce((a,e)=>a+e.a,0),diff=S.exp.filter(e=>e.p==0).reduce((a,e)=>a+e.a,0)-tot/2,b=+S.budget||0;
  $('sum').innerHTML=`<p class="big">${eur(tot)}</p>`+(b?`<div class="bar"><i style="width:${Math.min(100,tot/b*100)}%"></i></div><p>${tot<=b?eur(b-tot)+' ancora disponibili su '+eur(b):eur(tot-b)+' oltre il budget di '+eur(b)}</p>`:'<p style="margin-top:10px">Spesi finora. Imposta un budget per vedere quanto resta.</p>')+`<p style="margin-top:8px;font-size:20px"><b>${Math.abs(diff)<.005?'Siete pari':esc(S.names[diff>0?1:0])+' deve '+eur(Math.abs(diff))+' a '+esc(S.names[diff>0?0:1])}</b></p>`;
  const p=$('sp').value;$('sp').innerHTML=S.names.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join('');$('sp').value=p||'0';
  $('exps').innerHTML=S.exp.length?S.exp.slice().reverse().map(e=>`<div class="row" style="align-items:center;border-top:1px solid var(--line)"><div style="flex:1"><b>${esc(e.t)}</b><br><span class="soft">${esc(e.c)}, ${esc(S.names[e.p])}, ${at(e.date).toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</span></div><b>${eur(e.a)}</b><button class="x" data-l="exp" data-del="${esc(e.id)}" aria-label="Elimina ${esc(e.t)}">×</button></div>`).join(''):'<p class="soft">Ancora nessuna spesa. Si divide tutto a metà.</p>';
  $('bud').value=b?String(b).replace('.',','):'';
  $('books').innerHTML=S.book.map(x=>`<div class="bk ${x.d?'ok':''}">${row(x,'book')}<label class="soft">Note, codice, orario<input data-l="book" data-id="${esc(x.id)}" data-f="n" value="${esc(x.n)}"></label>${/^https:\/\//.test(x.u||'')?`<div class="lk"><a href="${esc(x.u)}" target="_blank" rel="noopener">Sito ufficiale</a></div>`:''}</div>`).join('');
- $('pack').innerHTML=S.pack.map(x=>row(x,'pack')).join('');const k=S.pack.filter(x=>x.d).length;$('packn').textContent=k==S.pack.length?'Tutto pronto. Chiudi la zip.':`${k} di ${S.pack.length} cose pronte.`}
+ $('pack').innerHTML=S.pack.map(x=>row(x,'pack')).join('');const k=S.pack.filter(x=>x.d).length;$('packn').textContent=k==S.pack.length?'Zaino pronto, si esce.':`${k} di ${S.pack.length} cose pronte.`}
 const tab=t=>{for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=t;for(const b of document.querySelectorAll('nav button'))b.dataset.t==t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')};
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){tab(b.dataset.t);if(b.dataset.t=='giorni')drawDay();scrollTo(0,0)}};
 document.addEventListener('change',e=>{const{l,id,f}=e.target.dataset;if(!l)return;const x=list(l).find(x=>x.id==id);if(!x)return;if(f)x[f]=e.target.value;else x.d=e.target.checked;save();if(!f)draw()});
@@ -98,7 +117,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.isContentEdi
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go],[data-day],[data-p]');if(g){if(g.dataset.p){sel=+g.dataset.p;drawProf();$('pbtn').children[sel].focus()}else goDay(+(g.dataset.go??g.dataset.day));return}
  const b=e.target.closest('[data-del]');if(!b)return;const a=list(b.dataset.l),i=a.findIndex(x=>x.id==b.dataset.del);if(i<0)return;const[x]=a.splice(i,1);save();draw();toast('Eliminato',()=>{a.splice(i,0,x);save();draw()})});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,push=(a,i,o={})=>{const v=$(i).value.trim();if(v){a.push({id:uid(),t:v,d:false,...o});$(i).value=''}};
- if(f.dataset.add)push(S.lists[+f.dataset.add],'addn');if(f.id=='fp')push(S.pack,'pt');if(f.id=='fb')push(S.book,'bt',{n:'',u:''});
+ if(f.dataset.add)push(S.lists[+f.dataset.add],'addn');if(f.id=='fp')push(S.pack,'pt');if(f.id=='fv')push(S.bag,'vt',{c:$('vc').value,w:who});if(f.id=='fb')push(S.book,'bt',{n:'',u:''});
  if(f.id=='fs'){const a=num($('sa').value);if(!(a>0)){toast('Scrivi un importo valido');return}S.exp.push({id:uid(),t:$('sw').value.trim(),a,c:$('sc').value,p:+$('sp').value,date:iso(new Date())});$('sw').value=$('sa').value=''}
  save();draw()});
 $('bud').onchange=e=>{const v=num(e.target.value||0);if(v>=0)S.budget=v;else toast('Budget non valido');save();draw()};
@@ -109,5 +128,5 @@ if(self!==top||matchMedia('(display-mode: standalone)').matches||navigator.stand
 const start=d=>{S=upgrade(d)||upgrade(get(KEY))||upgrade(get(OLDKEY))||seed();cur=Math.max(0,tidx);draw();tab('home')};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
-if('serviceWorker'in navigator&&self===top)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&self===top){const had=navigator.serviceWorker.controller;let done;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }

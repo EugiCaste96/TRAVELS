@@ -78,3 +78,48 @@ const PLACES = [
 const OLD = ["Arrivo", "Ritiro auto e check-in", "Spesa: il 1° gennaio molti negozi sono chiusi", "Passeggiata sul mare e cena vicino all'alloggio", "Santa Cruz e Capodanno", "Mattina: Auditorio e centro di Santa Cruz", "Pomeriggio: spiaggia di Las Teresitas", "Dalle 22:00: festa in Plaza de La Candelaria", "Procurarsi i 12 chicchi d'uva per la mezzanotte", "Giorno lento a nord", "Puerto de la Cruz: Playa Jardín e lungomare", "La Orotava: centro storico e balconi", "Prenotare il pranzo: è festivo", "Anaga", "Cruz del Carmen e bosco di alloro", "Mirador Pico del Inglés", "Taganana e spiaggia di Benijo", "Giacca antipioggia: in alto c'è spesso nebbia", "Garachico e Icod", "Drago millenario a Icod de los Vinos", "Garachico: piscine naturali El Caletón, solo con mare calmo", "Tramonto sulla costa nord", "Teide", "Controllare \"Teide hoy\" prima di partire", "Funivia al mattino", "Roques de García, circa 2 ore a piedi", "Restare per tramonto e stelle, vestiti pesanti", "La Laguna e i Re Magi", "Mattina a La Laguna, patrimonio UNESCO", "Parcheggiare lontano dal centro di Santa Cruz", "Ore 19:00: Cabalgata da Avenida de Bélgica a La Candelaria", "Epifania al sud", "È festivo: negozi in gran parte chiusi", "El Médano e Montaña Roja", "Bagno e relax a Costa Adeje", "Masca", "Bus 355 da Santiago del Teide", "Discesa del barranco, circa 4 ore", "Barca fino a Los Gigantes", "Senza prenotazione: borgo di Masca e scogliere dal porto", "Mare: balene e delfini", "Uscita in barca da Costa Adeje o Los Gigantes", "Giorno di riserva per il Teide se il 4 è chiuso per vento", "Ultimo giorno pieno", "Barranco del Infierno ad Adeje, su prenotazione", "Ultimo bagno e cena in un guachinche", "Benzina e valigie", "Rientro", "Check-out", "Riconsegna auto", "Volo: in Italia si sposta l'orologio un'ora avanti"];
 // Prenotazioni proposte nelle versioni precedenti e ora superate.
 const OLDBOOK = ["Volo di andata, 30 dicembre", "Alloggio", "Alloggio al nord", "Funivia del Teide, 4 gennaio", "Barranco de Masca, 7 gennaio", "Uscita balene, 8 gennaio", "Barranco del Infierno, 9 gennaio"];
+// Valigia: [categoria, cosa, 'e' = uno a testa | 'c' = in comune, voce della vecchia lista]
+const BAG = [
+ ['Documenti e soldi','Carta d\'identità valida, o passaporto','e','Carta d\'identità o passaporto'],
+ ['Documenti e soldi','Tessera sanitaria europea','e','Tessera sanitaria europea'],
+ ['Documenti e soldi','Carta di pagamento e un po\' di contanti','e','Carte di pagamento e contanti'],
+ ['Documenti e soldi','Carta d\'imbarco sul telefono','e'],
+ ['Vestiti','7 cambi di intimo, 5 paia di calze','e'],
+ ['Vestiti','6 magliette','e'],
+ ['Vestiti','2 pantaloni lunghi, 2 corti o gonne','e'],
+ ['Vestiti','1 felpa per la sera','e'],
+ ['Vestiti','1 completo carino per Capodanno e la cena del 9','e'],
+ ['Vestiti','Pigiama','e'],
+ ['Mare','2 costumi','e','Costume e telo'],
+ ['Mare','Telo leggero in microfibra','e'],
+ ['Mare','Ciabatte','e','Sandali o scarpette da scoglio'],
+ ['Mare','Occhiali da sole e cappello','e'],
+ ['Teide e sentieri','Scarpe da trekking, da indossare in volo','e','Scarpe da trekking'],
+ ['Teide e sentieri','Giacca pesante, da indossare in volo','e','Giacca pesante per il Teide'],
+ ['Teide e sentieri','Berretto, guanti e maglia termica','e','Strati caldi, cappello e guanti'],
+ ['Teide e sentieri','Giacca antipioggia per Anaga','e','Giacca antipioggia'],
+ ['Bagno e salute','Spazzolino e cosmetici','e'],
+ ['Bagno e salute','Medicine personali, nel bagaglio a mano','e','Medicine personali'],
+ ['Documenti e soldi','Patente di chi guida','c','Patente'],
+ ['Documenti e soldi','Conferme di alloggi, auto e biglietti salvate offline','c'],
+ ['Bagno e salute','Crema solare alta protezione','c','Crema solare e occhiali'],
+ ['Bagno e salute','Cerotti, disinfettante e antidolorifico','c'],
+ ['Tecnologia','Caricatori e cavi','c','Caricatori e power bank'],
+ ['Tecnologia','Power bank, solo nel bagaglio a mano','c'],
+ ['Per il viaggio','Coperta leggera per la notte delle stelle','c','Coperta leggera']];
+// Suggerimenti: [cosa, perché, a chi, categoria]
+const TIPS = [
+ ['Adattatore per spine italiane a tre poli','Le prese spagnole sono Schuko: i caricatori a due poli entrano, le spine a tre poli no.','c','Tecnologia'],
+ ['Supporto telefono per l\'auto','Tanti tornanti e tante mappe: chi guida tiene le mani libere.','c','Tecnologia'],
+ ['Mappa di Tenerife scaricata offline','Ad Anaga, a Masca e sul Teide il segnale può mancare.','c','Tecnologia'],
+ ['Detersivo da viaggio','Il 6 cambiate casa: un bucato a metà viaggio dimezza i vestiti. Controllate se c\'è la lavatrice.','c','Per il viaggio'],
+ ['Sacchetti per vestiti bagnati e scarpe','Il 6 e il 10 potreste ripartire con i costumi ancora umidi.','c','Per il viaggio'],
+ ['Borsa pieghevole','Per la spesa, e al ritorno per mojo e vino, che vanno in stiva.','c','Per il viaggio'],
+ ['Scarpette da scoglio','A El Caletón il fondo è lava: si scivola e taglia.','e','Mare'],
+ ['Custodia impermeabile per il telefono','Barca il 3, Siam Park il 5, piscine naturali il 9.','e','Mare'],
+ ['Burrocacao e crema viso protettiva','A 3.555 metri sole e vento picchiano anche con il freddo.','e','Teide e sentieri'],
+ ['Rimedio per il mal di mare','Il 3 siete due ore in barca. Se ne soffrite, chiedete al farmacista prima di partire.','c','Bagno e salute'],
+ ['Tappi per le orecchie','Capodanno a Los Cristianos: la festa va avanti fino a tardi.','e','Bagno e salute'],
+ ['Regalo da massimo 10 euro','Da scambiarsi la sera dei Re Magi. Nascondetelo bene.','e','Per il viaggio']];
+const DAYPACK = ['Borraccia piena','Crema solare e occhiali','Giacca antipioggia','Uno strato caldo','Telo e costume','Snack','Power bank e cavo','Contanti e documenti','Torcia frontale per il Teide','Termos per la notte delle stelle','Sacchetto per i rifiuti'];
+const OLDPACK = ["Carta d'identità o passaporto","Patente","Tessera sanitaria europea","Carte di pagamento e contanti","Caricatori e power bank","Giacca pesante per il Teide","Strati caldi, cappello e guanti","Giacca antipioggia","Scarpe da trekking","Costume e telo","Crema solare e occhiali","Sandali o scarpette da scoglio","Medicine personali","Borraccia","Termos per la notte delle stelle","Coperta leggera","Torcia frontale","Un regalo da 10 euro per i Re Magi"];
