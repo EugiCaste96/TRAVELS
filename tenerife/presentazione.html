@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tenerife, la presentazione</title><meta name="robots" content="noindex"><meta name="theme-color" content="#2a0b28">
+<meta name="claude:search" content="Presentazione a schermo intero del viaggio a Tenerife di Eugenio e Viola: una copertina, dodici giornate con foto e programma, una chiusura. Si sfoglia con dito, frecce o pulsanti.">
+<style>
+@font-face{font-family:Syne;src:url(syne.woff2) format("woff2");font-weight:400 800;unicode-range:U+0-2F,U+3A-24F,U+2000-206F,U+20AC}
+@font-face{font-family:Fig;src:url(figtree.woff2) format("woff2");font-weight:300 900}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%;background:#2a0b28;color:#fff;font:17px/1.5 Fig,system-ui,sans-serif;overflow:hidden}
+#deck{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}#deck::-webkit-scrollbar{display:none}
+.s{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden;background:var(--c)}
+.s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.s::after{content:"";position:absolute;inset:0;background:linear-gradient(#2a0b2833,#2a0b2826 30%,#2a0b28e6 72%,#2a0b28)}
+.t{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;justify-content:flex-end;overflow-y:auto;padding:calc(24px + env(safe-area-inset-top)) max(22px,5vw) calc(88px + env(safe-area-inset-bottom))}
+.t>*{flex:none}.t>:first-child{margin-top:auto}h1,h2{font-family:Syne,Fig,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:4px 0 8px}h1{font-size:clamp(46px,12vw,150px)}h2{font-size:clamp(34px,6.4vw,88px)}
+p{margin:0}.d{font-weight:700;font-size:19px;color:#ffc9b8}.sub{font-size:clamp(18px,2vw,26px);font-weight:600}
+.g{display:grid;gap:10px 34px;margin-top:18px;max-width:1300px}.g h3{margin:0;font-size:17px;color:#ffc9b8}@media(min-width:800px){.g{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}body{font-size:18px}}
+#bar{position:fixed;z-index:3;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(16px,5vw) calc(14px + env(safe-area-inset-bottom))}
+#bar button,#bar a{min-width:48px;min-height:48px;border-radius:99px;border:1px solid #ffffff80;background:#2a0b28cc;color:#fff;font:600 16px Fig,sans-serif;padding:11px 18px;text-decoration:none;cursor:pointer}#bar div{display:flex;gap:8px;align-items:center}:focus-visible{outline:3px solid #ff8a70;outline-offset:2px}[disabled]{opacity:.35}
+</style></head><body><main id="deck" tabindex="0" aria-label="Presentazione"></main>
+<div id="bar"><a href="index.html">Apri l'app</a><div><span id="n" aria-live="polite"></span><button id="b" aria-label="Slide precedente">←</button><button id="f" aria-label="Slide successiva">→</button></div></div>
+<script src="data.js"></script><script>
+{
+const deck=document.getElementById('deck'),url=k=>{const f=encodeURIComponent(P[k][0].replace(/ /g,'_')).replace(/%2C/g,',');return`https://upload.wikimedia.org/wikipedia/commons/thumb/${P[k][1]}/${f}/1280px-${f}`};
+const slide=(k,h)=>`<section class="s" style="--c:${P[k][4]}"><img crossorigin="anonymous" alt="" src="${url(k)}"><div class="t">${h}</div></section>`;
+deck.innerHTML=slide('stelle','<p class="d">Eugenio e Viola</p><h1>Tenerife</h1><p class="sub">30 dicembre – 10 gennaio. Dodici giorni, due basi, un vulcano.</p>')
++DAYS.map((d,i)=>{const[y,m,g]=d.date.split('-').map(Number);return slide(d.p,`<p class="d">Giorno ${i+1}, ${new Date(y,m-1,g).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</p><h2>${d.t}</h2><p class="sub">${d.s}</p><div class="g">${d.parts.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>`)}).join('')
++slide('teresitas','<p class="d">E poi?</p><h2>Decidete la prossima isola</h2><p class="sub">Foto da Wikimedia Commons, con crediti nella pagina iniziale dell\'app.</p>');
+deck.addEventListener('error',e=>e.target.remove(),true);
+const N=deck.children.length,at=()=>Math.round(deck.scrollLeft/deck.clientWidth),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const go=i=>deck.children[Math.max(0,Math.min(N-1,i))].scrollIntoView({behavior:calm?'auto':'smooth',inline:'center',block:'nearest'});
+const upd=()=>{const i=at();document.getElementById('n').textContent=`${i+1} di ${N}`;document.getElementById('b').disabled=!i;document.getElementById('f').disabled=i==N-1};
+deck.onscroll=upd;document.getElementById('b').onclick=()=>go(at()-1);document.getElementById('f').onclick=()=>go(at()+1);
+addEventListener('keydown',e=>{const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(at()+d)}});upd();
+}
+</script></body></html>

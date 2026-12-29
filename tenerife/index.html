@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tenerife, Eugenio e Viola</title>
+<meta name="claude:search" content="App di viaggio per Tenerife, dodici giorni per Eugenio e Viola. Apertura illustrata con il sole da trascinare fino alle stelle sul Teide, diario giorno per giorno, mappa dell'isola, profilo delle altitudini, prenotazioni, spese a metà e zaino. Travel planner, trip companion.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#3a1238">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tenerife">
+<style>
+@font-face{font-family:Syne;src:url(syne.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0-2F,U+3A-24F,U+2000-206F,U+20AC}
+@font-face{font-family:Fig;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--bg:#fff;--ink:#3a1238;--soft:#75566f;--coral:#ef4f35;--deep:#c93119;--pink:#ffe3d8;--sea:#0a6d86;--foam:#d8f0f2;--line:#ecd3ca}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:17px/1.55 Fig,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3,p{margin:0}h1,h2,h3,.disp{font-family:Syne,Fig,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(34px,6vw,52px)}h3{font-size:22px;line-height:1.15}a{color:var(--deep)}
+.in{max-width:1120px;margin:auto;padding:0 20px}.band{padding:60px 0}.soft{color:var(--soft)}.lead{font-size:19px;max-width:60ch;margin-top:12px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+input,select,textarea{width:100%;min-height:46px;padding:9px 12px;background:#fff;border:1px solid #a88aa1;border-radius:10px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}[hidden]{display:none!important}
+.pri{background:var(--deep);color:#fff;border:0;border-radius:99px;padding:10px 22px;font-weight:700}.sec{background:#fff;border:1px solid var(--ink);border-radius:99px;padding:9px 20px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+nav{position:fixed;z-index:9;inset:auto 0 0;background:var(--ink);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:120px;background:none;border:0;color:#efd2dd;padding:9px 0 7px;font-size:13px;font-weight:600}nav svg{display:block;margin:0 auto 2px;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}nav [aria-current]{background:var(--coral);color:#2a0b28}
+@media(min-width:900px){nav{inset:16px auto auto 50%;transform:translateX(-50%);border-radius:99px;overflow:hidden;padding:4px}nav button{flex:none;max-width:none;padding:0 20px;border-radius:99px;font-size:16px}nav svg{display:none}body{padding-bottom:0}main>section:not(#home){padding-top:76px}}
+#hero{position:relative;height:min(100svh,880px);min-height:600px;overflow:hidden;color:#fff;background:#f7a26b}
+#hero{--low:calc(190px + env(safe-area-inset-bottom))}#hero>svg{position:absolute;inset:0 0 auto;width:100%;height:calc(100% - var(--low) + 1px)}@media(min-width:900px){#hero{--low:104px}}
+#hero .t{position:absolute;left:0;right:0;top:calc(46px + env(safe-area-inset-top));text-align:center;padding:0 16px;text-shadow:0 2px 18px #3a123866}
+@media(min-width:900px){#hero .t{top:74px}}
+#hero h1{font-size:clamp(38px,min(12.4vw,15svh),132px);line-height:.92}#hero .t p{font-size:19px;font-weight:600}
+#sunbox{position:absolute;left:50%;translate:-50%;bottom:calc(74px + env(safe-area-inset-bottom));width:min(88vw,440px);text-align:center;font-weight:600}
+@media(min-width:900px){#sunbox{bottom:12px}}
+#sunbox output{display:block;font:700 20px/1.2 Syne,Fig,sans-serif;min-height:26px;margin-bottom:4px}
+#sun{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;height:48px}
+#sun::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#8fdcec,#ffb35c,#ef4f35,#4b2a7c)}#sun::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#8fdcec,#ffb35c,#ef4f35,#4b2a7c)}
+#sun::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-16px;border-radius:50%;background:#ffe08a;border:4px solid #fff}#sun::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#ffe08a;border:4px solid #fff}
+.ends{display:flex;justify-content:space-between;font-size:15px}
+</style>
+<main><section id="home">
+<div id="hero"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Il Teide innevato sopra un mare di nuvole, con due persone che guardano il cielo">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s0" offset="0"/><stop id="s1" offset=".72"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#fff1b8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="800" fill="url(#sky)"/><g id="stars" fill="#fff"></g>
+<g id="orb"><circle r="150" fill="url(#glow)"/><circle r="42" fill="#fff0b0"/></g>
+<path id="far" d="M0 560 120 520 210 535 330 490 420 505 900 500 1010 520 1100 505 1200 540V800H0Z"/>
+<path id="m1" d="M130 640 300 560 390 520 470 440 545 335 575 312 600 304 628 312 660 345 735 440 830 505 940 555 1090 640Z"/>
+<path id="m2" d="M600 304 628 312 660 345 735 440 830 505 940 555 1090 640H700L716 560 668 480 684 410 640 360Z"/>
+<path id="snow" d="M545 335 575 312 600 304 628 312 660 345 690 383 668 372 658 402 640 366 622 418 604 372 580 428 566 380 540 410 528 380 508 394Z"/>
+<g id="cl"><path d="M-40 640Q60 575 150 612 230 560 320 606 420 572 500 618 600 590 690 616 780 566 880 606 980 560 1070 604 1160 580 1240 620V800H-40Z" opacity=".75"/><path d="M-40 680Q90 630 190 664 300 622 410 662 530 632 640 668 760 628 860 660 980 624 1090 662 1170 640 1240 668V800H-40Z"/></g>
+<path id="gr" d="M0 726Q160 690 330 712T640 722 900 704 1200 724V800H0Z"/>
+<g id="pl" fill="#e3264f"><path d="M396 716Q376 620 398 548 420 620 416 716Z"/><path d="M440 718Q426 660 441 612 457 660 454 718Z"/><path d="M812 712Q794 626 813 560 833 626 829 712Z"/></g>
+<g id="us"><circle cx="588" cy="672" r="9"/><path d="M576 716Q575 684 588 684T600 716Z"/><circle cx="612" cy="677" r="8.5"/><path d="M604 678Q602 666 613 667 624 668 621 692L616 690Z"/><path d="M601 716Q600 688 612 688T624 716Z"/></g></svg>
+<div class="t"><p>Eugenio e Viola</p><h1>Tenerife</h1><p>30 dicembre – 10 gennaio</p></div>
+<div id="sunbox"><output id="suntxt" for="sun"></output><input type="range" id="sun" min="0" max="100" value="0" aria-label="Sposta il sole dal mattino alla notte"><div class="ends"><span>mattina</span><span>stelle</span></div></div></div>
+<style>
+#go{background:var(--coral);color:#2a0b28}#go .in{display:grid;gap:24px;padding-top:34px;padding-bottom:34px}#go .n{font-size:clamp(40px,9vw,76px)}#clocks{display:flex;gap:28px;flex-wrap:wrap}#clocks b{display:block;font:800 30px/1.1 Syne,Fig,sans-serif;font-variant-numeric:tabular-nums}
+#go .sec{border-color:#2a0b28}@media(min-width:800px){#go .in{grid-template-columns:1fr auto;align-items:center}}
+</style>
+<div id="go"><div class="in"><div><p class="disp n" id="count"></p><p id="countsub" style="font-size:19px;margin:8px 0 14px;max-width:46ch"></p><button class="sec" id="today"></button> <a class="sec" href="presentazione.html" style="display:inline-block;text-decoration:none;color:inherit;margin-top:8px">Avvia la presentazione</a></div><div id="clocks"><p>In Italia<b id="c1"></b></p><p>A Tenerife<b id="c2"></b></p></div></div></div>
+<style>
+#prof{position:relative;margin-top:26px}#prof svg{display:block;width:100%;height:300px}#pbtn{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}#pbtn button{border:0;background:none;padding:6px 0;font-weight:700;font-size:15px;border-radius:8px}#pbtn [aria-pressed=true]{background:var(--ink);color:#fff}
+#pinfo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:16px}#pinfo p{flex:1 1 260px}
+</style>
+<div class="band" style="background:var(--foam)"><div class="in"><h2>Dal mare al vulcano</h2><p class="lead">Ogni giorno, il punto più alto che tocchiamo. Tocca una data per vedere dove siamo.</p><div id="prof"><svg id="psvg" role="img" aria-label="Profilo delle altitudini massime giorno per giorno"></svg><div id="pbtn"></div></div><div id="pinfo"></div></div></div>
+<style>
+.ph{position:relative;overflow:hidden;background:var(--c,#0a6d86);border-radius:18px}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.ph img.ok{opacity:1}.ph>svg{position:absolute;inset:0;width:100%;height:100%}
+#caps{display:grid;gap:18px;margin-top:28px}.cap{border:0;padding:0;text-align:left;color:#fff;min-height:380px;display:flex;align-items:flex-end}.cap div{position:relative;width:100%;padding:90px 22px 22px;background:linear-gradient(#0000,#2a0b28e6)}.cap h3{font-size:32px}
+@media(min-width:800px){#caps{grid-template-columns:1.25fr 1fr 1fr}.cap{min-height:460px}}
+#duo{display:grid;gap:16px;margin-top:28px}#duo article{border-radius:18px;padding:24px}#duo b{display:block;font:800 40px/1 Syne,Fig,sans-serif;margin-bottom:12px}@media(min-width:800px){#duo{grid-template-columns:1fr 1fr 1fr}}
+#gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 12px;max-width:1160px;margin:auto}#gal figure{flex:none;width:min(78vw,400px);margin:0;scroll-snap-align:center}#gal .ph{aspect-ratio:4/3}#gal figcaption{padding-top:10px;font-weight:600}
+.faq details{border-top:1px solid var(--line)}.faq summary{padding:16px 0;font-weight:700;font-size:19px;cursor:pointer}.faq details p{padding-bottom:18px;max-width:66ch}
+</style>
+<div class="band"><div class="in"><h2>Tre isole in una</h2><p class="lead">Prima il sud da vivere in costume, poi il vulcano e le balene, infine il nord verde.</p><div id="caps"></div></div></div>
+<div class="band" style="background:var(--pink)"><div class="in"><h2>L'equipaggio</h2><p class="lead">Due persone, nessun capogruppo. Le decisioni si prendono a colazione, all'unanimità.</p><div id="duo">
+<article style="background:var(--ink);color:#fff"><b>Eugenio</b><p>Addetto a guida, parcheggi in salita e budget. Controlla le prenotazioni la sera prima.</p></article>
+<article style="background:var(--coral);color:#2a0b28"><b>Viola</b><p>Diritto di veto su sveglie e tappe. Sceglie almeno un tramonto, un pranzo e una deviazione.</p></article>
+<article style="background:#fff"><b>Patto a due</b><p>Una cosa memorabile al giorno basta. Se piove a nord si va a sud, e il piano B è già scritto.</p></article></div></div></div>
+<div class="band" style="padding-bottom:40px"><div class="in"><h2>Cartoline dal futuro</h2></div><div id="gal" tabindex="0" aria-label="Galleria di foto"></div></div>
+<div class="band faq" style="padding-top:20px"><div class="in"><h2 style="margin-bottom:22px">Da sapere</h2>
+<details open><summary>Che tempo troviamo?</summary><p>Sulla costa di giorno intorno ai 20-22 gradi, più sole a sud che a nord. In quota è inverno: sul Teide possono esserci vento, ghiaccio e neve. Il sole tramonta verso le 18:20.</p></details>
+<details><summary>Quando è chiuso?</summary><p>Il 1° e il 6 gennaio sono festivi: spesa il giorno prima e pranzo prenotato. Il 5 sera le strade del centro si chiudono per le sfilate dei Re Magi.</p></details>
+<details><summary>E se il Teide è chiuso?</summary><p>Capita, per vento o neve. Il programma tiene leggero lunedì 4 apposta: El Médano può saltare, il vulcano no.</p></details>
+<details><summary>Come ci muoviamo?</summary><p>Con l'auto a noleggio e due basi: sud all'inizio, nord dal 6 gennaio. Così si evita di attraversare l'isola ogni giorno. Tra La Laguna e Santa Cruz c'è anche il tram.</p></details>
+<details><summary>Emergenze</summary><p>Chiama il 112, gratuito e valido anche in montagna.</p></details>
+<div id="install" style="background:var(--foam);border-radius:18px;padding:22px;margin-top:24px"><h3>Mettila sul telefono</h3><p style="margin-top:8px">iPhone: apri in Safari, Condividi, "Aggiungi alla schermata Home". Android: apri in Chrome, menu, "Installa app". Dopo la prima apertura con rete funziona anche offline.</p></div>
+<details style="margin-top:24px"><summary>Crediti delle foto</summary><div id="cred"></div></details></div></div>
+</section>
+<style>
+#pills{position:sticky;z-index:4;top:0;background:#fff;display:flex;gap:8px;overflow-x:auto;padding:12px 20px;border-bottom:1px solid var(--line)}@media(min-width:900px){#pills{top:76px;justify-content:center}}
+#pills button{flex:none;width:52px;height:56px;border-radius:14px;border:1px solid var(--line);background:#fff;font:800 20px/1 Syne,Fig,sans-serif;padding:0}#pills small{display:block;font:600 13px/1.2 Fig;margin-top:3px}#pills [aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#dhead{height:min(62svh,560px);border-radius:0;color:#fff;display:flex;align-items:flex-end}#dhead .in{position:relative;width:100%;padding-bottom:26px}#dhead::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(#0000,#2a0b28e0)}#dhead .in{z-index:1}#dhead h2{font-size:clamp(40px,9vw,84px)}#dhead p{font-size:19px;font-weight:600}
+#dbody{display:grid;gap:34px;padding-top:34px;padding-bottom:50px}@media(min-width:900px){#dbody{grid-template-columns:1.5fr 1fr;gap:56px}}
+.tl{padding:0 0 26px 26px;border-left:3px solid var(--coral);position:relative}.tl::before{content:"";position:absolute;left:-9px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--coral)}.tl:last-child{border-color:transparent;padding-bottom:0}.tl h3{margin-bottom:6px}
+.hops{list-style:none;margin:26px 0 0;padding:0}.hops li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}.hops b{white-space:nowrap}
+.bx{border-radius:18px;padding:20px;margin-bottom:14px}.bx p{margin-top:6px}
+.row{display:flex;gap:10px;align-items:flex-start;padding:4px 0}.row input[type=checkbox]{flex:none;width:24px;height:24px;min-height:0;margin:10px 0;accent-color:var(--deep)}.row [contenteditable]{flex:1;padding:8px 4px;border-radius:6px;overflow-wrap:anywhere}.done{color:var(--soft);text-decoration:line-through}.x{background:none;border:0;width:44px;font-size:22px;color:var(--soft);flex:none}
+.add{display:flex;gap:8px;margin-top:8px}.add input{flex:1}.add button{flex:none}.nx{display:flex;justify-content:space-between;gap:12px;padding-bottom:50px}
+</style>
+<section id="giorni" hidden><div id="pills" aria-label="Scegli il giorno"></div><div id="dhead" class="ph"></div><div id="dbody" class="in"></div><div class="in nx"><button class="sec" id="prev">Giorno prima</button><button class="pri" id="next">Giorno dopo</button></div></section>
+<style>
+#map{background:var(--sea);border-radius:22px;margin-top:24px;overflow:hidden}#map svg{display:block;width:100%;height:auto}#map g[role=button]{cursor:pointer}@media(max-width:699px){#map .lb{display:none}#map .on .lb{display:block;font-size:30px}#map .d{r:24px}#map .on .d{r:29px}#map .nm{font-size:20px!important}#map .nm.l{font-size:17px!important}}#map text{font:700 15px Fig;fill:var(--ink)}#map g[role=button]:focus-visible{outline:none}#map g:focus-visible .d{stroke:#ffe08a;stroke-width:6}
+#mapg{display:grid;gap:22px}@media(min-width:900px){#mapg{grid-template-columns:1.7fr 1fr;align-items:center}}#minfo h3{font-size:30px;margin-bottom:8px}#minfo p{margin-bottom:12px}.warn{background:var(--pink);border-radius:14px;padding:14px 16px}.lk{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}.lk a{font-weight:700;padding:9px 0}
+</style>
+<section id="mappa" hidden><div class="in band" style="padding-top:34px"><h2>La nostra isola</h2><p class="lead">Tocca un punto. I numeri sono le date in cui ci passiamo. Il contorno è disegnato a mano, per guidare usa il link a Maps.</p><div id="mapg"><div id="map"></div><div id="minfo" aria-live="polite"></div></div></div></section>
+<style>
+#books{margin:22px 0}.bk{border-radius:18px;padding:14px 16px;background:var(--pink);margin-bottom:12px}.bk.ok{background:var(--foam)}@media(min-width:900px){#books{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bk{margin:0}}
+.big{font:800 clamp(44px,10vw,72px)/1 Syne,Fig,sans-serif}.bar{height:14px;border-radius:9px;background:#ffffff40;overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;background:var(--coral)}#sum{background:var(--ink);color:#fff;border-radius:22px;padding:24px;margin:20px 0}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wide{grid-column:1/-1}label{font-size:15px;font-weight:600}
+#money{display:grid;gap:30px}@media(min-width:900px){#money{grid-template-columns:1fr 1fr;gap:50px}#pack{columns:2;column-gap:50px}#pack .row{break-inside:avoid}}
+#toast{position:fixed;z-index:10;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:480px;margin:auto;background:var(--ink);color:#fff;border:1px solid #a88aa1;border-radius:14px;padding:6px 8px 6px 18px;display:flex;align-items:center;justify-content:space-between}#toast button{background:none;border:0;color:#ffb8a8;font-weight:800;padding:0 12px}
+</style>
+<section id="prenota" hidden><div class="in band" style="padding-top:34px"><h2>Prenotazioni</h2><p class="lead">Spunta quello che è fatto. Codici e orari scritti qui restano solo su questo telefono.</p><div id="books"></div><form class="add" id="fb"><input id="bt" required aria-label="Nuova prenotazione" placeholder="Nuova prenotazione"><button class="pri">Aggiungi</button></form></div></section>
+<section id="spese" hidden><div class="in band" style="padding-top:34px"><h2>Cassa a due</h2><div id="money"><div><div id="sum"></div><form class="g2" id="fs"><label>Cosa<input id="sw" required placeholder="Cena, benzina..."></label><label>Euro<input id="sa" required inputmode="decimal" placeholder="0,00"></label><label>Categoria<select id="sc"><option>Cibo</option><option>Alloggio</option><option>Trasporti</option><option>Attività</option><option>Altro</option></select></label><label>Ha pagato<select id="sp"></select></label><button class="pri wide">Aggiungi spesa</button></form></div><div style="padding-top:20px"><label>Budget totale per due, in euro<input id="bud" inputmode="decimal" placeholder="Da impostare"></label><div id="exps" style="margin-top:22px"></div></div></div></div></section>
+<section id="zaino" hidden><div class="in band" style="padding-top:34px"><h2>Zaino</h2><p class="lead" id="packn"></p><div id="pack" style="margin:20px 0"></div><form class="add" id="fp"><input id="pt" required aria-label="Nuova cosa da portare" placeholder="Cosa manca?"><button class="pri">Aggiungi</button></form>
+<div class="bx" style="background:var(--foam);margin-top:36px"><h3>Copia di sicurezza</h3><p>Ogni telefono ha i suoi dati. Per passarli all'altro, copia il testo e importalo lì.</p><div class="lk" style="margin-top:14px"><button class="sec" id="exp">Copia i dati</button><button class="sec" id="imp">Importa</button></div><div id="io" hidden><textarea id="iotext" rows="5" aria-label="Dati dell'app" style="margin:12px 0"></textarea><button class="pri" id="ioload">Sostituisci i dati con questi</button></div></div></div></section>
+</main>
+<nav aria-label="Sezioni"><button data-t="home"><svg viewBox="0 0 24 24"><path d="M2 20 10 6l4 6 2-3 6 11z"/></svg>Home</button><button data-t="giorni"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Giorni</button><button data-t="mappa"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.700 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>Mappa</button><button data-t="prenota"><svg viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v10"/></svg>Prenota</button><button data-t="spese"><svg viewBox="0 0 24 24"><path d="M18 6a7 7 0 1 0 0 12M4 10h9M4 14h9"/></svg>Spese</button><button data-t="zaino"><svg viewBox="0 0 24 24"><path d="M6 21V10a6 6 0 0 1 12 0v11zM9 5V3h6v2M9 14h6v4H9z"/></svg>Zaino</button></nav>
+<div id="toast" role="status" hidden><span></span><button>Annulla</button></div>
+<script src="data.js"></script><script src="app.js"></script></body></html>
